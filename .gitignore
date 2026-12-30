@@ -38,3 +38,7 @@ PluginsUserPreferences/
 *.tmp-lsc
 .claude/
 .clad/
+
+# Local scratch: test photos, recordings, font temp files
+temp/
+.font_tmp/

@@ -4,6 +4,8 @@
 
 <p align="center"><strong>Catch two textures. Splice them. Follow the ticks.</strong></p>
 
+<p align="center">🏆 <strong>Winner, Most Convincing Lens</strong> · Snap Specs hackathon, <em>Bend Reality</em>, Dec 2026</p>
+
 A Lens for Snap Specs, built in two days for a Specs hackathon on the theme *Bend Reality* (10–11 Dec 2026). You scan
 a real object. While its 3D shape brews in the cloud, you draw loops in the air to catch two textures from the room and
 splice them into one hybrid skin. Then a Geiger counter goes off. Turn till it screams, walk till it roars, and a rift
@@ -109,6 +111,9 @@ More diagrams (the module map, the stage machine, the brew sequence and the skin
 
 Much of the code was written with [Claude Code](https://claude.com/claude-code).
 
+We built it in the team's hackathon repo, [rolandsmeenk/SpecsHack](https://github.com/rolandsmeenk/SpecsHack). This
+repo carries on from it with the full history. The build the judges saw is tagged `hackathon-final`.
+
 ## Repository
 
 ```
@@ -152,8 +157,9 @@ supabase --profile snap secrets set MESHY_API_KEY=<your-meshy-key>
 supabase --profile snap functions deploy meshy
 ```
 
-Then put your function URL and anon key in `SnapCloudConfig.ts`. The anon key is public by design. Never put the Meshy
-key or the service-role key in the Lens: this repo is public.
+Then put your function URL and anon key in `SnapCloudConfig.ts`. The anon key is public by design, so anyone can call
+the function: it caps generations at 10 an hour and 20 a day (secrets `MAX_GENERATIONS_PER_HOUR` and
+`MAX_GENERATIONS_PER_DAY`). Never put the Meshy key or the service-role key in the Lens: this repo is public.
 
 **Wrist buzzer (optional).** Flash `AtomS3Hack/` to an M5Stack AtomS3R with a vibration unit, join it to the same
 2.4 GHz hotspot as the Specs, and enter its IP on the `Atom Rumble` object. Steps are in
@@ -167,3 +173,9 @@ key or the service-role key in the Lens: this repo is public.
 - [Integration](Assets/BendReality/Docs/INTEGRATION.md): branches, merging, and the portal and payoff contracts
 
 Built on Snap's *Base Template With Examples* for Specs (Interaction Kit, UI Kit).
+
+## License
+
+The team's own code and assets (`Assets/BendReality/`, `supabase/`, `AtomS3Hack/`, `tools/`) are under the
+[MIT License](LICENSE). Snap's packages in `Packages/` and the Base Template the project started from stay under Snap's
+own terms.
