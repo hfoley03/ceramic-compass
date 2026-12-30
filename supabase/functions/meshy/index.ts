@@ -25,8 +25,8 @@ import {decodeBase64, encodeBase64} from "jsr:@std/encoding@1/base64"
 import {createShapeTask, createSkinTask, getTask, MeshyError, MeshyTask, MeshyTaskKind} from "./meshy.ts"
 
 const MESHY_API_KEY = Deno.env.get("MESHY_API_KEY") ?? ""
-const MAX_GENERATIONS_PER_HOUR = Number(Deno.env.get("MAX_GENERATIONS_PER_HOUR") ?? "30")
-const MAX_GENERATIONS_PER_DAY = Number(Deno.env.get("MAX_GENERATIONS_PER_DAY") ?? "60")
+const MAX_GENERATIONS_PER_HOUR = Number(Deno.env.get("MAX_GENERATIONS_PER_HOUR") ?? "10")
+const MAX_GENERATIONS_PER_DAY = Number(Deno.env.get("MAX_GENERATIONS_PER_DAY") ?? "20")
 const MAX_IMAGE_BYTES = 10 * 1024 * 1024
 /**
  * A claim older than this is abandoned: it is past the function's 150 s wall-clock limit, so whatever held it
