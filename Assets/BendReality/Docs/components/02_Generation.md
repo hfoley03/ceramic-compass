@@ -141,9 +141,9 @@ calls need the project's public anon key; without it they get 401.
 - Request size: the 4 test photos make a 2.76 MB request, accepted. Meshy takes 15–18 s to accept them.
 - Paid steps can't run twice: each step claims the row (a conditional update on `status`) and writes its result only
   if it still holds the claim. A retexture start that dies becomes `failed` rather than being retried.
-- **Abuse guard.** The anon key is in this public repo, so anyone can call the function. The caps are **30 generations
-  an hour and 60 a day**, counted under a lock before Meshy is called (secrets `MAX_GENERATIONS_PER_HOUR`,
-  `MAX_GENERATIONS_PER_DAY`). Each generation spends at most 30 credits, so the worst case is 1,800 credits a day.
+- **Abuse guard.** The anon key is in this public repo, so anyone can call the function. The caps are **10 generations
+  an hour and 20 a day**, counted under a lock before Meshy is called (secrets `MAX_GENERATIONS_PER_HOUR`,
+  `MAX_GENERATIONS_PER_DAY`). Each generation spends at most 30 credits, so the worst case is 600 credits a day.
   There is no per-user sign-in yet: that needs Snap sign-in on the Lens. Pause the project after the event.
 - Limits to remember: **50 MB per file**, 1 GB of storage in total, 500k function calls, 2 projects per account (we now
   use both).
